@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="{{asset('assets/styles/style.css')}}">
 </head>
 <body>
+    <header>
+        <h1>
+            {{$employee->emp_id}} - {{$employee->emp_firstname}} {{$employee->emp_lastname}}
+        </h1>
+    </header>
   <table>
         <thead>
             <tr>            
@@ -17,6 +22,7 @@
                 <th>Contratación</th>
                 <th>Salario</th> 
                 <th></th>
+                <th></th>
             </tr>
         </thead>
         <tbody>            
@@ -24,8 +30,8 @@
                 <td>{{$employee->emp_id}}</td>
                 <td>{{$employee->emp_firstname}}</td>
                 <td>{{$employee->emp_lastname}}</td>
-                <td>{{$employee->emp_birth_date}}</td>
-                <td>{{$employee->emp_hire_date}}</td>
+                <td>{{$employee->emp_birth_date->format('Y-m-d')}}</td>
+                <td>{{$employee->emp_hire_date->format('Y-m-d')}}</td>
                 <td>{{$employee->salary}}</td>   
                 <td>
                     <form action="{{ route('employees.destroy', $employee) }}" method="POST"
@@ -35,6 +41,9 @@
                         <button type="submit">Borrar</button>
                     </form>
                 </td>             
+                <td>
+                    <a href="{{route('employees.edit', $employee->emp_id)}}" class="boton">Editar</a>
+                </td>
             </tr>            
         </tbody>  
     </table>

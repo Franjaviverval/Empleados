@@ -56,8 +56,9 @@ class EmployeeController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {
-        //
+    {   
+        $employee = Employee::findOrFail($id);
+        return view('employees.edit', compact('employee'));
     }
 
     /**
@@ -65,7 +66,11 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $employee = Employee::findOrFail($id);
+
+        $employee->update($request->all());
+
+        return redirect()->route('employees.index');
     }
 
     /**
@@ -74,6 +79,6 @@ class EmployeeController extends Controller
     public function destroy(Employee $employee)
     {
         $employee->delete();
-        return redirect()->route('employees.index');
+        return redirect()->route('employees.index')->with('success', 'Usuario boorrado correctamente');;
     }
 }

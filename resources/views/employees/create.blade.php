@@ -26,7 +26,8 @@
             <label for="salary">Salario</label>
             <input type="number" step="0.01" name="salary" id="salary">            
             <button type="submit">Crear</button>
-        </form>
+            <a class="boton" href="{{route('employees.index')}}">Regresar</a>
+        </form>        
     </main>
 </body>
 </html>

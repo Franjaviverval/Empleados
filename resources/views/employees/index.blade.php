@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="{{asset('assets/styles/style.css')}}">
 </head>
 <body>
+    <header>
+        <h1 class="centrado">Empleados</h1>
+    </header>
+    <nav>
+        <a href="{{route('employees.create')}}" class="boton">Crear nuevo</a>
+    </nav>
+    @if (session('success'))
+    <p>{{ session('success') }}</p>
+@endif
     <table>
         <thead>
             <tr>
@@ -16,6 +25,7 @@
                 <th>Nacimiento</th>
                 <th>Contratación</th>
                 <th>Salario</th>
+                <th></th>
                 <th></th>
             </tr>
         </thead>
@@ -34,7 +44,10 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit">Borrar</button>
-                        </form>
+                        </form>                        
+                </td>
+                <td>
+                    <a href="{{route('employees.edit', $empleado->emp_id)}}" class="boton">Editar</a>
                 </td>
             </tr>
             @empty
@@ -42,5 +55,6 @@
         </tbody>
     </table>
     {{$empleados->links()}}
+    
 </body>
 </html>
