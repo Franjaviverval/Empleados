@@ -40,7 +40,7 @@ class EmployeeController extends Controller
 
         Employee::create($datos);
 
-        return redirect()->route('employees.index');
+        return redirect()->route('employees.index')->with('success', 'Usuario creado correctamente');;
     }
 
     /**
@@ -70,7 +70,7 @@ class EmployeeController extends Controller
 
         $employee->update($request->all());
 
-        return redirect()->route('employees.index');
+        return redirect()->route('employees.index')->with('success', 'Usuario actualizado correctamente');;
     }
 
     /**
@@ -79,6 +79,6 @@ class EmployeeController extends Controller
     public function destroy(Employee $employee)
     {
         $employee->delete();
-        return redirect()->route('employees.index')->with('success', 'Usuario boorrado correctamente');;
+        return redirect()->route('employees.index')->with('success', 'Usuario boorrado correctamente');
     }
 }

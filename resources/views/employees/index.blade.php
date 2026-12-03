@@ -14,8 +14,8 @@
         <a href="{{route('employees.create')}}" class="boton">Crear nuevo</a>
     </nav>
     @if (session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+        <p>{{ session('success') }}</p>
+    @endif
     <table>
         <thead>
             <tr>
@@ -44,7 +44,7 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit">Borrar</button>
-                        </form>                        
+                    </form>                        
                 </td>
                 <td>
                     <a href="{{route('employees.edit', $empleado->emp_id)}}" class="boton">Editar</a>
